@@ -1,4 +1,3 @@
 {
-    "!test": "This is a test trigger.",
-    "!name": "John Doe"
+    "!test": "This is test!"
 }

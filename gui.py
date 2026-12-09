@@ -1,7 +1,68 @@
 import sys
+import os
+import threading
+from pynput import keyboard
+from pynput.keyboard import Controller, Key
 from PyQt6.QtWidgets import QApplication, QMainWindow, QSystemTrayIcon, QMenu, QStyle, QVBoxLayout, QHBoxLayout, QLabel , QLineEdit, QTextEdit, QPushButton, QWidget, QListWidget, QMessageBox
 from PyQt6.QtGui import QAction
 from modules.manager import TriggerManager
+
+ctrl = Controller()
+
+def run_listener():
+    tm_listener = TriggerManager()
+    current_word = ""
+    last_modified = (
+        os.path.getmtime(tm_listener.trigger_file)
+    )
+
+    def sync_triggers():
+        nonlocal last_modified
+        if os.path.exists(tm_listener.trigger_file):
+            current_mtime = os.path.getmtime(tm_listener.trigger_file)
+            if current_mtime != last_modified:
+                tm_listener.reload_trigs()
+                last_modified = current_mtime
+
+    def expand_text(trigger, expansion, end_key):
+        for _ in range(len(trigger) + 1):
+            ctrl.press(Key.backspace)
+            ctrl.release(Key.backspace)
+        ctrl.type(expansion)
+        ctrl.press(end_key)
+        ctrl.release(end_key)
+
+    def on_press(key):
+        nonlocal current_word
+        try:
+            if key in (Key.space, Key.enter):
+                sync_triggers()
+                if tm_listener.check_trig(current_word):
+                    expansion = tm_listener.get_trig(current_word)
+                    expand_text(current_word, expansion, key)
+                current_word = ""
+                
+            elif key == Key.backspace:
+                current_word = current_word[:-1]
+
+            elif key in (
+                Key.esc,
+                Key.tab,
+                Key.up,
+                Key.down,
+                Key.left,
+                Key.right,
+            ):
+                current_word = ""
+
+            elif hasattr(key, "char") and key.char is not None:
+                current_word += key.char
+
+        except Exception as exc:
+            print(f"[Error] {exc}")
+
+    with keyboard.Listener(on_press=on_press) as listener:
+        listener.join()
 
 class KaeGUI(QMainWindow):
     def __init__(self):
@@ -14,6 +75,9 @@ class KaeGUI(QMainWindow):
         self.init_ui()
         self.init_tray()
         self.load_trigger_list()
+
+        self.listener_thread = threading.Thread(target=run_listener)
+        self.listener_thread.start()
 
     def init_ui(self):
         central_widget = QWidget()
@@ -100,13 +164,13 @@ class KaeGUI(QMainWindow):
         selected_item = self.list_widget.currentItem()
         if not selected_item:
             QMessageBox.warning(self, "Warning", "Please select a trigger from the list to delete.")
-
+            return
         text = selected_item.text()
         trigger = text.split(" -> ")[0]
 
         confirm = QMessageBox.question(
             self, "Confirm Deletion",
-            f"Are you sure you want to delete '{trigger}?'",
+            f"Are you sure you want to delete '{trigger}'?",
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
         )
 
