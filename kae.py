@@ -4,7 +4,7 @@ import threading
 from pynput import keyboard
 from pynput.keyboard import Controller, Key
 from PyQt6.QtWidgets import QApplication, QMainWindow, QSystemTrayIcon, QMenu, QStyle, QVBoxLayout, QHBoxLayout, QLabel , QLineEdit, QTextEdit, QPushButton, QWidget, QListWidget, QMessageBox
-from PyQt6.QtGui import QAction
+from PyQt6.QtGui import QAction, QIcon
 from modules.manager import TriggerManager
 
 ctrl = Controller()
@@ -71,6 +71,7 @@ class KaeGUI(QMainWindow):
 
         self.setWindowTitle("Kae Dashboard")
         self.resize(650, 400)
+        self.setWindowIcon(QIcon("assets/filledLogo.png"))
 
         self.init_ui()
         self.apply_styles()
@@ -202,9 +203,7 @@ class KaeGUI(QMainWindow):
 
     def init_tray(self):
         self.tray_icon = QSystemTrayIcon(self)
-        self.tray_icon.setIcon(self.style().standardIcon(
-            QStyle.StandardPixmap.SP_ComputerIcon
-        ))
+        self.tray_icon.setIcon(QIcon("assets/filledLogo.png"))
 
         tray_menu = QMenu()
 
