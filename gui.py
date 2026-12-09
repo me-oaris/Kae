@@ -85,21 +85,26 @@ class KaeGUI(QMainWindow):
         main_layout = QHBoxLayout(central_widget)
 
         left_layout = QVBoxLayout()
-        left_layout.addWidget(QLabel("Your Active Triggers:"))
 
+        left_title = QLabel("Your Active Triggers:")
+        left_title.setObjectName("sectionLabel")
+
+        left_layout.addWidget(left_title)        
         self.list_widget = QListWidget()
         left_layout.addWidget(self.list_widget)
 
         self.delete_btn = QPushButton("Delete Selected Trigger")
-        self.delete_btn .setStyleSheet("background-color: #ffcccc; color: #990000; padding: 6px;")
+        self.delete_btn.setObjectName("deleteBtn")
         self.delete_btn.clicked.connect(self.delete_trigger)
         left_layout.addWidget(self.delete_btn)
-
+                          
         main_layout.addLayout(left_layout, 1)
 
         right_layout = QVBoxLayout()
-        right_layout.addWidget(QLabel("Add New Trigger:"))
 
+        right_title = QLabel("Add New Triggers")
+        right_title.setObjectName("sectionLabel")
+        right_layout.addWidget(right_title)
 
         right_layout.addWidget(QLabel("Trigger Word:"))
         self.trigger_input = QLineEdit()
@@ -111,8 +116,9 @@ class KaeGUI(QMainWindow):
         self.expansion_input.setPlaceholderText("e.g. by the way")
         right_layout.addWidget(self.expansion_input)
 
+
         self.add_btn = QPushButton("Save Trigger")
-        self.add_btn.setStyleSheet("background-color: #d4edda; color: #155724; padding: 6px;")
+        self.add_btn.setObjectName("saveButton")
         self.add_btn.clicked.connect(self.add_trigger)
         right_layout.addWidget(self.add_btn)
 
