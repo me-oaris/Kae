@@ -73,6 +73,7 @@ class KaeGUI(QMainWindow):
         self.resize(650, 400)
 
         self.init_ui()
+        self.apply_styles()
         self.init_tray()
         self.load_trigger_list()
 
@@ -118,12 +119,86 @@ class KaeGUI(QMainWindow):
 
 
         self.add_btn = QPushButton("Save Trigger")
-        self.add_btn.setObjectName("saveButton")
+        self.add_btn.setObjectName("saveBtn")
         self.add_btn.clicked.connect(self.add_trigger)
         right_layout.addWidget(self.add_btn)
 
         right_layout.addStretch()
         main_layout.addLayout(right_layout, 1)
+
+    def apply_styles(self):
+        self.setStyleSheet("""
+            @import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Sora:wght@100..800&display=swap');
+        
+            QMainWindow, QWidget {
+                background-color: #0d0d0d;
+                color: #f2f2f2;
+                font-family: "Sora", sans-serif;
+                font-size: 13px;
+            }
+
+            QLabel#sectionLabel {
+                color: #ffd80d;
+                font-size: 14px;
+                font-weight: bold;
+            }
+
+            QLineEdit, QTextEdit, QListWidget {
+                background-color: #171717;
+                color: #f2f2f2;
+                border: 1px solid #2e2e2e;
+                border-radius: 6px;
+                padding: 8px;
+            }
+
+            QLineEdit:focus, QTextEdit:focus, QListWidget:focus {
+                border: 1px solid #ffd80d;  
+            }
+
+            QListWidget {
+                outline: none;
+            }
+
+            QListWidget::item {
+                padding: 5px 8px;
+                border-radius : 4px;
+            }
+
+            QListWidget::item:selected {
+                background-color: #2b2508;
+                color: #ffd90d;
+                border: 1px solid #ffd80d;
+                font-weight:bold;
+            }
+
+            QPushButton {
+                border-radius: 6px;
+                padding: 7px 12px;
+                font-weight: bold;
+            }
+
+            QPushButton#saveBtn {
+                background-color: #ffd80d;
+                color: #0d0d0d;
+                border: none;
+            }
+
+            QPushButton#saveBtn:hover {
+                background-color: #ffe347;
+            }
+            
+            QPushButton#deleteBtn {
+                background-color: #1c1012;
+                color: #ff5c5c;
+                border: 1px solid #ff5c5c;
+            }
+
+            QPushButton#deleteBtn:hover {
+                background-color: #ff5c5c;
+                color: #0d0d0d;
+            }
+
+""")
 
     def init_tray(self):
         self.tray_icon = QSystemTrayIcon(self)
