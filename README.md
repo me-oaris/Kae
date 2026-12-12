@@ -11,9 +11,8 @@ Imagine having to type your long ahh name everytime, instead just typing `!name`
 # How to use
 
 After saving a trigger, just type like you normally would and press any special keys like space, enter, tab and see it automatically expands.
-Heres a showcase video
-
-<iframe src="https://streamable.com/e/b5p4tz"></iframe>
+Heres a showcase video:-
+https://streamable.com/e/b5p4tz
 
 # Features
 
